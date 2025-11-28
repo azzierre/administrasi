@@ -7,6 +7,11 @@ use App\Models\Bank;
 
 class BankController extends Controller
 {
+    public function __construct()
+    {
+        $this->applyResourcePermissions('banks');
+    }
+
     public function index(Request $request)
     {
         if ($request->ajax()) {

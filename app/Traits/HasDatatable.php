@@ -45,14 +45,29 @@ trait HasDatatable
     protected static function defaultActions($row)
     {
         $model = strtolower(class_basename($row)); // bank → bank
-        $editUrl = route("$model" . 's.edit', $row->id);
-        $deleteUrl = route("$model" . 's.destroy', $row->id);
 
-        return '
-            <a href="' . $editUrl . '" class="h3 text-primary mb-0">
+        $user = auth()->user();
+        $html = '';
+
+        // Permission naming rule:
+        // banks.edit → {model}s.edit
+        $canEdit = $user->can("{$model}s.edit");
+        $canDelete = $user->can("{$model}s.delete");
+
+        // EDIT BUTTON
+        if ($canEdit) {
+            $editUrl = route("{$model}s.edit", $row->id);
+            $html .= '
+            <a href="' . $editUrl . '" class="h3 text-primary mb-0 me-2">
                 <i class="mdi mdi-pencil"></i>
             </a>
+        ';
+        }
 
+        // DELETE BUTTON
+        if ($canDelete) {
+            $deleteUrl = route("{$model}s.destroy", $row->id);
+            $html .= '
             <form action="' . $deleteUrl . '" method="POST" style="display:inline-block;">
                 ' . csrf_field() . method_field('DELETE') . '
                 <button type="submit" class="h3 border-0 bg-transparent text-danger mb-0 btn-confirm"
@@ -63,5 +78,8 @@ trait HasDatatable
                 </button>
             </form>
         ';
+        }
+
+        return $html ?: '-';
     }
 }
