@@ -6,9 +6,12 @@
                 'Bank' => route('banks.index'),
                 'Daftar Bank' => '',
             ]">
-                <a href="{{ route('banks.create') }}" class="btn btn-primary d-flex align-items-center">
-                    <i class="mdi mdi-plus"></i> Tambah Bank
-                </a>
+
+                @can('banks.create')
+                    <a href="{{ route('banks.create') }}" class="btn btn-primary d-flex align-items-center">
+                        <i class="mdi mdi-plus"></i> Tambah Bank
+                    </a>
+                @endcan
             </x-page-header>
             <x-datatable-card :id="'banks-table'" :ajax="route('banks.index')" :columns="[
                 ['data' => 'DT_RowIndex', 'title' => 'No', 'orderable' => false, 'searchable' => false],
