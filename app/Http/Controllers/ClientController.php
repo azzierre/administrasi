@@ -7,6 +7,11 @@ use App\Models\Client;
 
 class ClientController extends Controller
 {
+    public function __construct()
+    {
+        $this->applyResourcePermissions('clients');
+    }
+
     public function index(Request $request)
     {
         if ($request->ajax()) {

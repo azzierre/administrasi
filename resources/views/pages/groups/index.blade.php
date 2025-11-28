@@ -6,9 +6,11 @@
                 'Group' => route('groups.index'),
                 'Daftar Group' => '',
             ]">
-                <a href="{{ route('groups.create') }}" class="btn btn-primary d-flex align-items-center">
-                    <i class="mdi mdi-plus"></i> Tambah Group
-                </a>
+                @can('groups.create')
+                    <a href="{{ route('groups.create') }}" class="btn btn-primary d-flex align-items-center">
+                        <i class="mdi mdi-plus"></i> Tambah Group
+                    </a>
+                @endcan
             </x-page-header>
 
             <x-datatable-card :id="'groups-table'" :ajax="route('groups.index')" :columns="[

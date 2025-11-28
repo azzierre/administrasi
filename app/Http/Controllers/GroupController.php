@@ -7,6 +7,11 @@ use App\Models\Group;
 
 class GroupController extends Controller
 {
+    public function __construct()
+    {
+        $this->applyResourcePermissions('groups');
+    }
+
     public function index(Request $request)
     {
         if ($request->ajax()) {
