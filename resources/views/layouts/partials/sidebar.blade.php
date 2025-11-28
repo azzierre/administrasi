@@ -15,7 +15,7 @@
     <ul class="menu-inner py-1">
         <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <a href="{{ route('dashboard') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi mdi-view-dashboard-outline"></i>
+                <i class="menu-icon tf-icons mdi mdi-view-dashboard"></i>
                 <div data-i18n="Analytics">Dashboard</div>
             </a>
         </li>
@@ -25,7 +25,7 @@
         {{-- Bank --}}
         <li class="menu-item {{ request()->routeIs('banks.*') ? 'active' : '' }}">
             <a href="{{ route('banks.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons mdi mdi-bank-outline"></i>
+                <i class="menu-icon tf-icons mdi mdi-bank"></i>
                 <div data-i18n="Banks">Bank</div>
             </a>
         </li>
@@ -34,7 +34,7 @@
         {{-- Group --}}
         <li class="menu-item {{ request()->routeIs('groups.*') ? 'active' : '' }}">
             <a href="{{ route('groups.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons mdi mdi-account-group-outline"></i>
+                <i class="menu-icon tf-icons mdi mdi-account-group"></i>
                 <div data-i18n="Groups">Group</div>
             </a>
         </li>
