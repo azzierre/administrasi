@@ -49,7 +49,15 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
 
+        $nanang = User::create([
+            'name' => 'Nanang',
+            'email' => 'nanang@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+
         $banyu->assignRole('staff');
         $koras->assignRole('staff');
+        $raffa->assignRole('staff');
+        $nanang->assignRole('staff');
     }
 }
