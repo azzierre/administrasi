@@ -37,6 +37,19 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
 
+        $koras = User::create([
+            'name' => 'Koras',
+            'email' => 'koras@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        $raffa = User::create([
+            'name' => 'Raffa',
+            'email' => 'raffa@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
+
         $banyu->assignRole('staff');
+        $koras->assignRole('staff');
     }
 }
