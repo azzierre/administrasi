@@ -9,7 +9,7 @@ class ClientController extends Controller
 {
     public function __construct()
     {
-        $this->applyResourcePermissions('groups');
+        $this->applyResourcePermissions('clients');
     }
 
     public function index(Request $request)
