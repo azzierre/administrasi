@@ -33,15 +33,21 @@
 
         {{-- Group --}}
         <li class="menu-item {{ request()->routeIs('groups.*') ? 'active' : '' }}">
-            @if (Route::has('groups.index'))
             <a href="{{ route('groups.index') }}" class="menu-link ">
                 <i class="menu-icon tf-icons mdi mdi-account-group-outline"></i>
                 <div data-i18n="Groups">Group</div>
             </a>
-            @endif
         </li>
         {{-- /Group --}}
 
+        {{-- Client --}}
+        <li class="menu-item {{ request()->routeIs('clients.*') ? 'active' : '' }}">
+            <a href="{{ route('clients.index') }}" class="menu-link ">
+                <i class="menu-icon tf-icons mdi mdi-account-multiple"></i>
+                <div data-i18n="Client">Client</div>
+            </a>
+        </li>
+        {{-- /Client --}}
 
     </ul>
 </aside>
