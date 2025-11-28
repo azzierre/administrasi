@@ -6,7 +6,7 @@
     <div class="col-sm-10">
         <input type="{{ $type }}" id="{{ $name }}" name="{{ $name }}"
             value="{{ old($name, $value) }}" placeholder="{{ $placeholder ?? $label }}"
-            class="form-control @error($name) is-invalid @enderror">
+            class="form-control @error($name) is-invalid @enderror" {{ $attributes }}>
 
         @error($name)
             <small class="text-danger">{{ $message }}</small>
