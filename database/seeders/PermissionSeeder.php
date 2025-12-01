@@ -30,7 +30,6 @@ class PermissionSeeder extends Seeder
         $staff->syncPermissions(
             Permission::whereIn('name', [
                 'banks.view',
-                'banks.create'
             ])->get()
         );
     }
