@@ -7,11 +7,9 @@
                 'Daftar Company' => '',
             ]">
 
-                @can('companies.create')
-                    <a href="{{ route('companies.create') }}" class="btn btn-primary d-flex align-items-center">
-                        <i class="mdi mdi-plus"></i> Tambah Company
-                    </a>
-                @endcan
+                 <x-ui.button href="{{ route('companies.create') }}" color="primary" icon="plus" permission="companies.create">
+                    Tambah Company
+                </x-ui.button>
             </x-page-header>
 
             <x-datatable-card :id="'companies-table'" :ajax="route('companies.index')" :columns="[

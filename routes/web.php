@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('groups', GroupController::class);
     Route::resource('blogs', BlogController::class);
     Route::resource('positions', PositionController::class);
+    Route::resource('employees', EmployeeController::class);
 });
 
 require __DIR__ . '/auth.php';
