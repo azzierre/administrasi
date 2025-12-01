@@ -1,53 +1,29 @@
-{{-- filepath: resources/views/layouts/partials/sidebar.blade.php --}}
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a href="{{ url('/') }}" class="app-brand-link">
             <span class="app-brand-logo demo">
-                <x-application-logo class="w-10 h-10 fill-current text-gray-500" />
+                <x-application-logo class="w-10 h-10" />
             </span>
-            <span class="app-brand-text demo menu-text fw-bolder ms-2">{{ config('app.name') }}</span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2">
+                {{ config('app.name') }}
+            </span>
         </a>
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
             <i class="bx bx-chevron-left bx-sm align-middle"></i>
         </a>
     </div>
+
     <div class="menu-inner-shadow"></div>
+
     <ul class="menu-inner py-1">
-        <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <a href="{{ route('dashboard') }}" class="menu-link">
-                <i class="menu-icon tf-icons mdi {{ request()->routeIs('dashboard') ? 'mdi-view-dashboard' : 'mdi-view-dashboard-outline' }}"></i>
-                <div data-i18n="Analytics">Dashboard</div>
-            </a>
-        </li>
-        {{-- Master --}}
-        <li class="menu-header small text-uppercase"><span class="menu-header-text">Master</span></li>
 
-        {{-- Bank --}}
-        <li class="menu-item {{ request()->routeIs('banks.*') ? 'active' : '' }}">
-            <a href="{{ route('banks.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons mdi {{ request()->routeIs('banks.*') ? 'mdi-bank' : 'mdi-bank-outline' }}"></i>
-                <div data-i18n="Banks">Bank</div>
-            </a>
-        </li>
-        {{-- /Bank --}}
+        <x-sidebar.item route="dashboard" label="Dashboard" icon="mdi-view-dashboard" />
 
-        {{-- Group --}}
-        <li class="menu-item {{ request()->routeIs('groups.*') ? 'active' : '' }}">
-            <a href="{{ route('groups.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons mdi {{ request()->routeIs('groups.*') ? 'mdi-account-group' : 'mdi-account-group-outline' }}"></i>
-                <div data-i18n="Groups">Group</div>
-            </a>
-        </li>
-        {{-- /Group --}}
+        <x-sidebar.header title="Master" />
 
-        {{-- Client --}}
-        <li class="menu-item {{ request()->routeIs('clients.*') ? 'active' : '' }}">
-            <a href="{{ route('clients.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons mdi {{ request()->routeIs('clients.*') ? 'mdi-account-multiple' : 'mdi-account-multiple-outline' }}"></i>
-                <div data-i18n="Client">Client</div>
-            </a>
-        </li>
-        {{-- /Client --}}
+        <x-sidebar.item route="banks.*" label="Bank" icon="mdi-bank" />
+        <x-sidebar.item route="groups.*" label="Group" icon="mdi-account-group" />
+        <x-sidebar.item route="clients.*" label="Client" icon="mdi-account-multiple" />
 
     </ul>
 </aside>
