@@ -19,7 +19,7 @@
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
-                        <img src="{{ asset('sneat/assets/img/avatars/1.png') }}" alt class="w-px-40 h-auto rounded-circle" />
+                        <img src="{{ optional(Auth::user())->profile_photo ? asset('storage/' . Auth::user()->profile_photo) : asset('sneat/assets/img/avatars/1.png') }}" alt style="width:40px;height:40px;object-fit:cover;" class="rounded-circle" />
                     </div>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
