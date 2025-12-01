@@ -24,6 +24,7 @@
         <x-sidebar.item route="banks.*" label="Bank" icon="mdi-bank" />
         <x-sidebar.item route="groups.*" label="Group" icon="mdi-account-group" />
         <x-sidebar.item route="clients.*" label="Client" icon="mdi-account-multiple" />
+        <x-sidebar.item route="companies.*" label="Company" icon="mdi-office-building" />
 
     </ul>
 </aside>
