@@ -51,7 +51,6 @@ trait HasDatatable
         $html = '';
 
         // Permission naming rule:
-        // banks.edit → {model}.edit
         $canEdit = $user->can("{$plural}.edit");
         $canDelete = $user->can("{$plural}.delete");
 

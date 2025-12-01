@@ -16,11 +16,10 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-
+        <x-sidebar.header title="Main Menu" />
         <x-sidebar.item route="dashboard" label="Dashboard" icon="mdi-view-dashboard" />
 
         <x-sidebar.header title="Master Data" />
-
         <x-sidebar.item route="banks.*" label="Bank" icon="mdi-bank" />
         <x-sidebar.item route="groups.*" label="Group" icon="mdi-account-group" />
         <x-sidebar.item route="clients.*" label="Client" icon="mdi-account-multiple" />
@@ -31,5 +30,8 @@
         <x-sidebar.item route="items.*" label="Item" icon="mdi-invoice-list" />
         <x-sidebar.item route="expenses.*" label="Expense" icon="mdi-cash-minus" />
 
+        <x-sidebar.header title="Configuration" />
+        <x-sidebar.item route="users.*" label="User" icon="mdi-account" />
+        <x-sidebar.item route="roles.*" label="Role & Access" icon="mdi-account-key" />
     </ul>
 </aside>

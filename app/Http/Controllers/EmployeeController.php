@@ -39,7 +39,7 @@ class EmployeeController extends Controller
             'email' => 'nullable|email|max:100',
             'position' => 'nullable|string|max:50',
             'file_path' => 'nullable|file|max:5120',
-            'status' => 'nullable|boolean',
+            'status' => 'required|boolean',
         ]);
 
         $data = $request->all();
@@ -70,7 +70,7 @@ class EmployeeController extends Controller
             'email' => 'nullable|email|max:100',
             'position' => 'nullable|string|max:50',
             'file_path' => 'nullable|file|max:5120',
-            'status' => 'nullable|boolean',
+            'status' => 'required|boolean',
         ]);
 
         $employee = Employee::findOrFail($id);

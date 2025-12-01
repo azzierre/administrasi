@@ -1,7 +1,10 @@
-@props(['cancel', 'text' => 'Simpan'])
-
+@props([
+    'cancel',
+    'text' => 'Simpan',
+    'col' => 10,
+])
 <div class="row justify-content-end mt-4">
-    <div class="col-sm-10 d-flex">
+    <div class="col-sm-{{ $col }} d-flex">
 
         <button type="submit" class="btn btn-primary d-flex align-items-center gap-1">
             <i class="mdi mdi-content-save"></i> {{ $text }}

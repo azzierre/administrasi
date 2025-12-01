@@ -20,7 +20,7 @@
                     <x-form.input name="email" label="Email" />
                     <x-form.input name="position" label="Posisi" />
                     <x-form.input name="file_path" label="File" type="file" />
-                    <x-form.select name="status" label="Status" :options="['Active' => 'Active', 'Inactive' => 'Inactive']" />
+                    <x-form.select name="status" label="Status" :options="[1 => 'Active', 0 => 'Inactive']" />
                     <x-form.actions cancel="{{ route('employees.index') }}" />
                 </form>
             </x-form.card>
