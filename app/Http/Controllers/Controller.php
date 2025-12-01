@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Str;
 
 class Controller extends BaseController
 {
@@ -12,10 +13,11 @@ class Controller extends BaseController
 
     public function applyResourcePermissions()
     {
-        $resource = str($this->getControllerName())
-            ->replace('Controller', '')
-            ->lower()
-            ->append('s');
+        $resource = Str::plural(
+            Str::of($this->getControllerName())
+                ->replace('Controller', '')
+                ->lower()
+        );
 
         $this->middleware("permission:$resource.view")->only(['index', 'show']);
         $this->middleware("permission:$resource.create")->only(['create', 'store']);

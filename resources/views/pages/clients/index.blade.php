@@ -7,11 +7,9 @@
                 'Daftar Client' => '',
             ]">
 
-                @can('clients.create')
-                    <a href="{{ route('clients.create') }}" class="btn btn-primary d-flex align-items-center">
-                        <i class="mdi mdi-plus"></i> Tambah Client
-                    </a>
-                @endcan
+                <x-ui.button href="{{ route('clients.create') }}" color="primary" icon="plus" permission="clients.create">
+                    Tambah Client
+                </x-ui.button>
             </x-page-header>
 
             <x-datatable-card :id="'clients-table'" :ajax="route('clients.index')" :columns="[
