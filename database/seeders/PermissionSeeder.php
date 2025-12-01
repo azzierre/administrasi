@@ -21,6 +21,7 @@ class PermissionSeeder extends Seeder
             'items',
             'users',
             'roles',
+            'expenses',
         ];
 
         foreach ($modules as $module) {

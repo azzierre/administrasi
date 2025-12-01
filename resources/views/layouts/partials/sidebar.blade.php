@@ -28,6 +28,7 @@
         <x-sidebar.item route="positions.*" label="Position" icon="mdi-briefcase" />
         <x-sidebar.item route="employees.*" label="Employee" icon="mdi-account-tie" />
         <x-sidebar.item route="items.*" label="Item" icon="mdi-invoice-list" />
+        <x-sidebar.item route="expenses.*" label="Expense" icon="mdi-cash-minus" />
 
         <x-sidebar.header title="Configuration" />
         <x-sidebar.item route="users.*" label="User" icon="mdi-account" />
