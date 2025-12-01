@@ -17,6 +17,8 @@ class PermissionSeeder extends Seeder
             'companies',
             'blogs',
             'positions',
+            'employees',
+            'items',
         ];
 
         foreach ($modules as $module) {
