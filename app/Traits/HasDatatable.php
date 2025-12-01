@@ -58,7 +58,7 @@ trait HasDatatable
         if ($canEdit) {
             $editUrl = route("{$model}s.edit", $row->id);
             $html .= '
-            <a href="' . $editUrl . '" class="h3 text-primary mb-0 me-2">
+            <a href="' . $editUrl . '" class="h3 text-info mb-0 me-2">
                 <i class="mdi mdi-pencil"></i>
             </a>
         ';
