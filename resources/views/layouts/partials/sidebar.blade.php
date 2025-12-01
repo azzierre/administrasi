@@ -26,6 +26,7 @@
         <x-sidebar.item route="clients.*" label="Client" icon="mdi-account-multiple" />
         <x-sidebar.item route="companies.*" label="Company" icon="mdi-office-building" />
         <x-sidebar.item route="blogs.*" label="Blog" icon="mdi-book-open-page-variant" />
+        <x-sidebar.item route="positions.*" label="Position" icon="mdi-briefcase" />
 
     </ul>
 </aside>
