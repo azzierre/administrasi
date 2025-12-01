@@ -57,10 +57,6 @@ class CompanyController extends Controller
             $data['logo_signature'] = Storage::disk('public')->putFile('company', $request->file('logo_signature'));
         }
 
-        if ($request->user()) {
-            $data['created_by'] = $request->user()->id;
-        }
-
         Company::create($data);
 
         return redirect()->route('companies.index')->with('success', 'Company created successfully.');
@@ -94,7 +90,6 @@ class CompanyController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('logo_header')) {
-            // delete old
             if ($company->logo_header) {
                 Storage::disk('public')->delete($company->logo_header);
             }
@@ -111,10 +106,6 @@ class CompanyController extends Controller
                 Storage::disk('public')->delete($company->logo_signature);
             }
             $data['logo_signature'] = Storage::disk('public')->putFile('company', $request->file('logo_signature'));
-        }
-
-        if ($request->user()) {
-            $data['updated_by'] = $request->user()->id;
         }
 
         $company->update($data);
