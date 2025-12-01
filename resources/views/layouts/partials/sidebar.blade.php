@@ -19,7 +19,7 @@
 
         <x-sidebar.item route="dashboard" label="Dashboard" icon="mdi-view-dashboard" />
 
-        <x-sidebar.header title="Master" />
+        <x-sidebar.header title="Master Data" />
 
         <x-sidebar.item route="banks.*" label="Bank" icon="mdi-bank" />
         <x-sidebar.item route="groups.*" label="Group" icon="mdi-account-group" />

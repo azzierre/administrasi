@@ -1,5 +1,7 @@
 @extends('layouts.guest')
 
+@section('title', 'Beranda')
+
 @section('content')
     <!-- Navbar -->
     <nav class="layout-navbar container-fluid navbar navbar-expand-lg navbar-light bg-white shadow-sm">
