@@ -22,7 +22,7 @@
                     <x-form.input name="logo_header" label="Logo Header" type="file" />
                     <x-form.input name="logo_stamp" label="Logo Stamp" type="file" />
                     <x-form.input name="logo_signature" label="Logo Signature" type="file" />
-                    <x-form.select name="status" label="Status" :options="['Active' => 'Active', 'Non Active' => 'Non Active']" />
+                    <x-form.select name="status" label="Status" :options="[1 => 'Aktif', 0 => 'Tidak Aktif']" />
                     <x-form.actions cancel="{{ route('companies.index') }}" />
                 </form>
             </x-form.card>
