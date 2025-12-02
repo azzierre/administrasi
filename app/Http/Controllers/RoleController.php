@@ -75,9 +75,35 @@ class RoleController extends Controller
             ->addIndexColumn()
 
             ->editColumn('permissions', function ($role) {
-                return $role->permissions
-                    ->map(fn($perm) => '<span class="badge bg-primary">' . $perm->name . '</span>')
-                    ->implode(' ');
+
+                $groups = $role->permissions
+                    ->groupBy(function ($perm) {
+                        return explode('.', $perm->name)[0];
+                    });
+
+                $html = '<div class="d-flex flex-wrap gap-2">';
+
+                foreach ($groups as $group => $perms) {
+
+                    $actions = $perms->map(function ($p) {
+                        return strtoupper(explode('.', $p->name)[1] ?? $p->name);
+                    })->implode(' • ');
+
+                    $html .= "
+                        <div class='card shadow-sm' style='min-width: 120px; max-width: 100%; border-radius: 10px;'>
+                            <div class='card-body p-2 bg-primary rounded'>
+                                <h6 class='mb-1 text-white text-uppercase' style='font-size: 12px; font-weight: 700;'>
+                                    $group
+                                </h6>
+                                <div style='font-size: 11px;' class='text-white'>$actions</div>
+                            </div>
+                        </div>
+                    ";
+                }
+
+                $html .= '</div>';
+
+                return $html;
             })
 
             ->addColumn('action', fn($role) => $this->actionsColumn($role))
