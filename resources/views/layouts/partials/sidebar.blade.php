@@ -28,10 +28,15 @@
         <x-sidebar.item route="positions.*" label="Position" icon="mdi-briefcase" />
         <x-sidebar.item route="employees.*" label="Employee" icon="mdi-account-tie" />
         <x-sidebar.item route="items.*" label="Item" icon="mdi-invoice-list" />
-        <x-sidebar.item route="expenses.*" label="Expense" icon="mdi-cash-minus" />
+        <x-sidebar.item route="expenses.*" label="Expense" icon="mdi-account-cash" />
 
         <x-sidebar.header title="Configuration" />
         <x-sidebar.item route="users.*" label="User" icon="mdi-account" />
         <x-sidebar.item route="roles.*" label="Role & Access" icon="mdi-account-key" />
+
+        <x-sidebar.submenu title="Settings" icon="mdi-cog" :routes="[
+            ['route' => 'profile.edit', 'label' => 'Profil Saya'],
+        ]" />
+
     </ul>
 </aside>
