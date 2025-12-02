@@ -18,7 +18,7 @@
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     @auth
                         <li class="nav-item mx-1">
-                            <a class="btn btn-primary px-4" href="">Dashboard</a>
+                            <a class="btn btn-primary px-4" href="{{ route('dashboard') }}">Dashboard</a>
                         </li>
                     @else
                         <li class="nav-item mx-1">
