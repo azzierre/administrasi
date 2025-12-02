@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Str;
 
 trait HasDatatable
 {
@@ -44,19 +45,20 @@ trait HasDatatable
      */
     protected static function defaultActions($row)
     {
-        $model = strtolower(class_basename($row));
-        $plural = \Illuminate\Support\Str::plural($model);
+        $modelName = class_basename($row);
+
+        $kebab = Str::kebab($modelName);
+
+        $plural = Str::plural($kebab);
 
         $user = auth()->user();
         $html = '';
 
-        // Permission naming rule:
-        $canEdit = $user->can("{$plural}.edit");
-        $canDelete = $user->can("{$plural}.delete");
+        $canEdit = $user->can("$plural.edit");
+        $canDelete = $user->can("$plural.delete");
 
-        // EDIT BUTTON
         if ($canEdit) {
-            $editUrl = route("{$plural}.edit", $row->id);
+            $editUrl = route("$plural.edit", $row->id);
             $html .= '
             <a href="' . $editUrl . '" class="h3 text-info mb-0 me-2">
                 <i class="mdi mdi-pencil"></i>
@@ -64,15 +66,14 @@ trait HasDatatable
         ';
         }
 
-        // DELETE BUTTON
         if ($canDelete) {
-            $deleteUrl = route("{$plural}.destroy", $row->id);
+            $deleteUrl = route("$plural.destroy", $row->id);
             $html .= '
             <form action="' . $deleteUrl . '" method="POST" style="display:inline-block;">
                 ' . csrf_field() . method_field('DELETE') . '
                 <button type="submit" class="h3 border-0 bg-transparent text-danger mb-0 btn-confirm"
-                    data-title="Delete ' . ucfirst($model) . '"
-                    data-text="Are you sure you want to delete this ' . $model . '?"
+                    data-title="Delete ' . ucfirst($kebab) . '"
+                    data-text="Are you sure you want to delete this ' . $kebab . '?"
                 >
                     <i class="mdi mdi-delete"></i>
                 </button>
