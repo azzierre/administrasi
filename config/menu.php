@@ -27,6 +27,7 @@ return [
     ['type' => 'item', 'route' => 'employees.*', 'label' => 'Employee', 'icon' => 'mdi-account-tie'],
     ['type' => 'item', 'route' => 'items.*', 'label' => 'Item', 'icon' => 'mdi-invoice-list'],
     ['type' => 'item', 'route' => 'expenses.*', 'label' => 'Expense', 'icon' => 'mdi-account-cash'],
+    ['type' => 'item', 'route' => 'quotations.*', 'label' => 'Quotation', 'icon' => 'mdi-file-document'],
 
     ['type' => 'header', 'title' => 'Configuration'],
     ['type' => 'item', 'route' => 'users.*', 'label' => 'User', 'icon' => 'mdi-account'],
