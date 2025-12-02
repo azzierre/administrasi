@@ -24,7 +24,7 @@ class UserController extends Controller
 
     public function create()
     {
-        $roles = \Spatie\Permission\Models\Role::all();
+        $roles = Role::all();
         return view('pages.users.create', compact('roles'));
     }
 
@@ -36,10 +36,13 @@ class UserController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'role' => 'required|exists:roles,name',
         ]);
+
         $data = $request->only(['name', 'email', 'password']);
         $data['password'] = Hash::make($data['password']);
+
         $user = User::create($data);
         $user->assignRole($request->role);
+
         return redirect()->route('users.index')->with('success', 'User created successfully.');
     }
 
@@ -54,24 +57,30 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $roles = Role::all();
         $userRole = $user->roles->pluck('name')->first();
+
         return view('pages.users.edit', compact('user', 'roles', 'userRole'));
     }
 
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
             'role' => 'required|exists:roles,name',
         ]);
+
         $data = $request->only(['name', 'email']);
+
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->input('password'));
         }
+
         $user->update($data);
         $user->syncRoles([$request->role]);
+
         return redirect()->route('users.index')->with('success', 'User updated successfully.');
     }
 
@@ -79,6 +88,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         $user->delete();
+
         return redirect()->route('users.index')->with('success', 'User deleted successfully.');
     }
 }

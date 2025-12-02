@@ -37,8 +37,6 @@ class ExpenseController extends Controller
             $query = Expense::with(['user', 'userModified'])->select('expenses.*');
 
             return Expense::datatable($query, [
-                'index' => true,
-                'action' => true,
                 'extra_columns' => [
                     'number' => fn($row) => $row->number ?? '-',
                     'date' => fn($row) => $this->fmtDate($row->date),
