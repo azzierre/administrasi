@@ -38,9 +38,7 @@ class PermissionSeeder extends Seeder
 
         $staff = Role::firstOrCreate(['name' => 'staff']);
         $staff->syncPermissions(
-            Permission::whereIn('name', [
-                'banks.view',
-            ])->get()
+            Permission::where('name', 'like', '%.view')->get()
         );
     }
 }

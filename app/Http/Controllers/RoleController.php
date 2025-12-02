@@ -73,9 +73,7 @@ class RoleController extends Controller
 
         return datatables()->of($query)
             ->addIndexColumn()
-
             ->editColumn('permissions', function ($role) {
-
                 $groups = $role->permissions
                     ->groupBy(function ($perm) {
                         return explode('.', $perm->name)[0];
