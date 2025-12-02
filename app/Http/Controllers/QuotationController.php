@@ -41,8 +41,6 @@ class QuotationController extends Controller
             $query = Quotation::with(['client', 'company', 'uploadedBy', 'modifiedBy'])->select('quotations.*');
 
             return Quotation::datatable($query, [
-                'index' => true,
-                'action' => true,
                 'extra_columns' => [
                     'number' => fn($row) => $row->number ?? '-',
                     'subject' => fn($row) => $row->subject ?? '-',
@@ -56,12 +54,6 @@ class QuotationController extends Controller
                     },
                     'uploaded_by' => fn($row) => $row->uploadedBy?->name ?? '-',
                     'modified_by' => fn($row) => $row->modifiedBy?->name ?? '-',
-                    'action' => function($row) {
-                        $edit = '<a href="'.route('quotations.edit', $row->id).'" class="btn btn-sm btn-warning">Edit</a>';
-                        $delete = '<form method="POST" action="'.route('quotations.destroy', $row->id).'" style="display:inline-block" onsubmit="return confirm(\'Hapus quotation ini?\');">'
-                            .csrf_field().method_field('DELETE').'<button class="btn btn-sm btn-danger">Hapus</button></form>';
-                        return $edit.' '.$delete;
-                    },
                 ],
             ]);
         }
