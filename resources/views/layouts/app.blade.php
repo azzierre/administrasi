@@ -166,7 +166,8 @@
                     if (result.isConfirmed) {
                         if (form.length) {
                             form.submit();
-                        } else if (btn.closest('.dropdown-menu').length && $('#logout-form').length) {
+                        } else if (btn.closest('.dropdown-menu').length && $('#logout-form')
+                            .length) {
                             $('#logout-form').submit();
                         } else if (href) {
                             window.location.href = href;
@@ -177,7 +178,11 @@
         });
     </script>
 
-    @stack('scripts')
+    <!-- Menu Search JS -->
+    <script>
+        window.APP_MENUS = @json(\App\Helpers\MenuHelper::buildSearchableMenus());
+    </script>
+    <script src="{{ asset('js/menu-search.js') }}"></script>
 
     @if (session('success'))
         <script>
@@ -206,6 +211,8 @@
             });
         </script>
     @endif
+
+    @stack('scripts')
 
 </body>
 
