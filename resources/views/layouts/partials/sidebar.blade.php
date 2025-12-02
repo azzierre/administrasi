@@ -16,27 +16,16 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-        <x-sidebar.header title="Main Menu" />
-        <x-sidebar.item route="dashboard" label="Dashboard" icon="mdi-view-dashboard" />
+        @php $menus = config('menu'); @endphp
 
-        <x-sidebar.header title="Master Data" />
-        <x-sidebar.item route="banks.*" label="Bank" icon="mdi-bank" />
-        <x-sidebar.item route="groups.*" label="Group" icon="mdi-account-group" />
-        <x-sidebar.item route="clients.*" label="Client" icon="mdi-account-multiple" />
-        <x-sidebar.item route="companies.*" label="Company" icon="mdi-office-building" />
-        <x-sidebar.item route="blogs.*" label="Blog" icon="mdi-book-open-page-variant" />
-        <x-sidebar.item route="positions.*" label="Position" icon="mdi-briefcase" />
-        <x-sidebar.item route="employees.*" label="Employee" icon="mdi-account-tie" />
-        <x-sidebar.item route="items.*" label="Item" icon="mdi-invoice-list" />
-        <x-sidebar.item route="expenses.*" label="Expense" icon="mdi-account-cash" />
-
-        <x-sidebar.header title="Configuration" />
-        <x-sidebar.item route="users.*" label="User" icon="mdi-account" />
-        <x-sidebar.item route="roles.*" label="Role & Access" icon="mdi-account-key" />
-
-        <x-sidebar.submenu title="Settings" icon="mdi-cog" :routes="[
-            ['route' => 'profile.edit', 'label' => 'Profil Saya'],
-        ]" />
-
+        @foreach ($menus as $menu)
+            @if ($menu['type'] === 'header')
+                <x-sidebar.header :title="$menu['title']" />
+            @elseif ($menu['type'] === 'item')
+                <x-sidebar.item :route="$menu['route']" :label="$menu['label']" :icon="$menu['icon']" />
+            @elseif ($menu['type'] === 'submenu')
+                <x-sidebar.submenu :title="$menu['title']" :icon="$menu['icon']" :routes="$menu['routes']" />
+            @endif
+        @endforeach
     </ul>
 </aside>
