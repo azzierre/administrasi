@@ -2,6 +2,17 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BankController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\GroupController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\PositionController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\QuotationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,6 +29,17 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('banks', BankController::class);
+    Route::resource('clients', ClientController::class);
+    Route::resource('companies', CompanyController::class);
+    Route::resource('groups', GroupController::class);
+    Route::resource('blogs', BlogController::class);
+    Route::resource('positions', PositionController::class);
+    Route::resource('employees', EmployeeController::class);
+    Route::resource('items', ItemController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('roles', RoleController::class);
+    Route::resource('expenses',ExpenseController::class);
+    Route::resource('quotations', QuotationController::class);
 });
 
 require __DIR__ . '/auth.php';

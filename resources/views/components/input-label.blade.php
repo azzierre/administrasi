@@ -1,5 +1,5 @@
-@props(['value'])
+@props(['for' => null, 'value' => null])
 
-<label {{ $attributes->merge(['class' => 'block font-medium text-sm text-gray-700']) }}>
+<label {{ $for ? "for=$for" : '' }} {{ $attributes->merge(['class' => 'form-label fw-semibold']) }}>
     {{ $value ?? $slot }}
 </label>

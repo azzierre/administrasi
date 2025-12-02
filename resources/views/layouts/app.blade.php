@@ -10,9 +10,10 @@
     <title>@yield('title') | {{ config('app.name') }}</title>
 
     <meta name="description" content="" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('sneat/assets/img/favicon/favicon.ico') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ asset('icons/application-logo.png') }}" />
 
     <!-- JQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -39,6 +40,10 @@
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="{{ asset('sneat/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
     <link rel="stylesheet" href="{{ asset('sneat/assets/vendor/libs/apex-charts/apex-charts.css') }}" />
+
+    <!-- Dropzone & Cropper CSS (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
 
     <!-- DataTables (Tanpa Bootstrap – aman untuk Sneat) -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
@@ -127,6 +132,10 @@
     <!-- Page JS -->
     <script src="{{ asset('sneat/assets/js/dashboards-analytics.js') }}"></script>
 
+    <!-- Dropzone & Cropper JS (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
     <!-- Github Button -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
 
@@ -157,7 +166,8 @@
                     if (result.isConfirmed) {
                         if (form.length) {
                             form.submit();
-                        } else if (btn.closest('.dropdown-menu').length && $('#logout-form').length) {
+                        } else if (btn.closest('.dropdown-menu').length && $('#logout-form')
+                            .length) {
                             $('#logout-form').submit();
                         } else if (href) {
                             window.location.href = href;
@@ -168,7 +178,11 @@
         });
     </script>
 
-    @stack('scripts')
+    <!-- Menu Search JS -->
+    <script>
+        window.APP_MENUS = @json(\App\Helpers\MenuHelper::buildSearchableMenus());
+    </script>
+    <script src="{{ asset('js/menu-search.js') }}"></script>
 
     @if (session('success'))
         <script>
@@ -197,6 +211,8 @@
             });
         </script>
     @endif
+
+    @stack('scripts')
 
 </body>
 
