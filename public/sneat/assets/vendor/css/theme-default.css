@@ -78,7 +78,7 @@
 
 .app-brand .layout-menu-toggle {
   position: absolute;
-  left: 15rem;
+  left: 14.75rem;
   border-radius: 50%;
 }
 .app-brand .layout-menu-toggle i {
@@ -764,7 +764,7 @@ html:not(.layout-menu-collapsed) .bg-menu-theme .menu-inner .menu-item .menu-lin
 }
 
 .app-brand .layout-menu-toggle {
-  background-color: #696cff;
+  background-color: #009688;
   border: 7px solid #f5f5f9;
 }
 .app-brand .layout-menu-toggle i {
