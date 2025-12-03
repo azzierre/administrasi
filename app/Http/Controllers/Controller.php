@@ -13,17 +13,18 @@ class Controller extends BaseController
 
     public function applyResourcePermissions()
     {
-        $resource = Str::plural(
-            Str::of($this->getControllerName())
-                ->replace('Controller', '')
-                ->lower()
-        );
+        $name = Str::of($this->getControllerName())
+            ->replace('Controller', '')
+            ->kebab();
+
+        $resource = Str::plural($name);
 
         $this->middleware("permission:$resource.view")->only(['index', 'show']);
         $this->middleware("permission:$resource.create")->only(['create', 'store']);
         $this->middleware("permission:$resource.edit")->only(['edit', 'update']);
         $this->middleware("permission:$resource.delete")->only(['destroy']);
     }
+
 
     private function getControllerName()
     {

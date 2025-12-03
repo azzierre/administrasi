@@ -13,6 +13,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\JobOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,6 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('roles', RoleController::class);
     Route::resource('expenses', ExpenseController::class);
     Route::resource('quotations', QuotationController::class);
+    Route::resource('job-orders', JobOrderController::class);
 
     // PDF
     Route::get('quotations/{id}/pdf/download', [QuotationController::class, 'downloadPdf'])->name('quotations.pdf.download');
