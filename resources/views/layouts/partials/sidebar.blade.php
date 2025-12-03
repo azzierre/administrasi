@@ -8,8 +8,9 @@
                 {{ config('app.name') }}
             </span>
         </a>
-        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
-            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link ms-auto d-block d-xl-none"
+            style="background: #009688 !important; font-size: 24px; padding: 4px; display: inline-flex; align-items: center; justify-content: center;">
+            <i class="mdi mdi-chevron-left"></i>
         </a>
     </div>
 
