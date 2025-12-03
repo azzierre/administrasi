@@ -41,7 +41,7 @@
           endingShape: 'rounded'
         }
       },
-      colors: [config.colors.primary, config.colors.info],
+      colors: [config.colors.primary, config.colors.secondary],
       dataLabels: {
         enabled: false
       },
