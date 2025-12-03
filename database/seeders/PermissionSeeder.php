@@ -24,6 +24,7 @@ class PermissionSeeder extends Seeder
             'expenses',
             'quotations',
             'job-orders',
+            'delivery-receipts',
         ];
 
         foreach ($modules as $module) {
