@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Quotation;
 use App\Models\Client;
 use App\Models\Company;
+use App\Services\PdfService;
 use Illuminate\Http\Request;
 
 class QuotationController extends Controller
@@ -27,7 +28,8 @@ class QuotationController extends Controller
 
     private function fmtDate($value): string
     {
-        if (empty($value)) return '-';
+        if (empty($value))
+            return '-';
         try {
             return ($value instanceof \Carbon\Carbon ? $value : \Carbon\Carbon::parse($value))->format('Y-m-d');
         } catch (\Exception $e) {
@@ -49,7 +51,7 @@ class QuotationController extends Controller
                     'attention_name' => fn($row) => $row->attention_name ?? '-',
                     'job_description' => fn($row) => $row->job_description ?? '-',
                     'company' => fn($row) => $row->company?->name ?? '-',
-                    'status' => function($row) {
+                    'status' => function ($row) {
                         return $row->status ? 'Aktif' : 'Tidak Aktif';
                     },
                     'uploaded_by' => fn($row) => $row->uploadedBy?->name ?? '-',
@@ -103,5 +105,26 @@ class QuotationController extends Controller
         Quotation::findOrFail($id)->delete();
 
         return redirect()->route('quotations.index')->with('success', 'Quotation deleted successfully.');
+    }
+
+    public function downloadPdf($id)
+    {
+        $quotation = Quotation::with(['client', 'company'])->findOrFail($id);
+
+        return PdfService::download(
+            'pdf.quotation',
+            ['quotation' => $quotation],
+            "Quotation-{$quotation->number}.pdf"
+        );
+    }
+
+    public function previewPdf($id)
+    {
+        $quotation = Quotation::with(['client', 'company'])->findOrFail($id);
+
+        return PdfService::stream(
+            'pdf.quotation',
+            ['quotation' => $quotation]
+        );
     }
 }

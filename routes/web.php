@@ -39,9 +39,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('items', ItemController::class);
     Route::resource('users', UserController::class);
     Route::resource('roles', RoleController::class);
-    Route::resource('expenses',ExpenseController::class);
+    Route::resource('expenses', ExpenseController::class);
     Route::resource('quotations', QuotationController::class);
     Route::resource('job-orders', JobOrderController::class);
+
+    // PDF
+    Route::get('quotations/{id}/pdf/download', [QuotationController::class, 'downloadPdf'])->name('quotations.pdf.download');
+    Route::get('quotations/{id}/pdf/preview', [QuotationController::class, 'previewPdf'])->name('quotations.pdf.preview');
 });
 
 require __DIR__ . '/auth.php';
