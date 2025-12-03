@@ -60,17 +60,16 @@
 <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
     id="layout-navbar">
     <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
-        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
-            <i class="bx bx-menu bx-sm"></i>
+        <a class="nav-item nav-link px-0 me-xl-4 display-6" href="javascript:void(0)">
+            <i class="mdi mdi-menu"></i>
         </a>
     </div>
     <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
         <!-- Search -->
         <div class="navbar-nav align-items-center">
             <div class="nav-item d-flex align-items-center">
-                <i class="bx bx-search fs-4 lh-0"></i>
+                <i class="mdi mdi-magnify fs-4 lh-0"></i>
                 <div class="nav-item d-flex align-items-center position-relative">
-                    <i class="bx bx-search fs-4 lh-0"></i>
 
                     <input id="menu-search" type="text" class="form-control border-0 shadow-none"
                         placeholder="Search..." aria-label="Search..." />
@@ -95,29 +94,42 @@
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
                         <a class="dropdown-item" href="#">
-                            <span class="fw-semibold d-block">{{ Auth::user()->name ?? 'User' }}</span>
-                            <small class="text-muted">{{ Auth::user()->email ?? '' }}</small>
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <div class="avatar avatar-online">
+                                        <img src="{{ optional(Auth::user())->profile_photo ? asset('storage/' . Auth::user()->profile_photo) : asset('sneat/assets/img/avatars/1.png') }}"
+                                            alt class="w-px-40 h-auto rounded-circle" />
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span class="fw-semibold d-block">{{ Auth::user()->name ?? 'N/A' }}</span>
+                                    <small class="text-muted">{{ Auth::user()->email ?? 'N/A' }}</small>
+                                </div>
+                            </div>
                         </a>
                     </li>
                     <li>
                         <div class="dropdown-divider"></div>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                            <i class="bx bx-user me-2"></i>
+                        <a class="dropdown-item d-flex align-items-center" href="{{ route('profile.edit') }}">
+                            <i class="mdi mdi-account-outline me-2"></i>
                             <span class="align-middle">Profil Saya</span>
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
-                            <i class="bx bx-cog me-2"></i>
+                        <a class="dropdown-item d-flex align-items-center" href="#">
+                            <i class="mdi mdi-cog-outline me-2"></i>
                             <span class="align-middle">Settings</span>
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item btn-confirm" href="#" data-confirm-title="Logout?"
+                        <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item btn-confirm text-danger d-flex align-items-center" href="#" data-confirm-title="Logout?"
                             data-confirm-text="Apakah kamu yakin ingin logout?">
-                            <i class="bx bx-power-off me-2"></i>
+                            <i class="mdi mdi-power me-2"></i>
                             <span class="align-middle">Log Out</span>
                         </a>
                         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
