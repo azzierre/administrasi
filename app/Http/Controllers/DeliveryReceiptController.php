@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DeliveryReceipt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Barryvdh\DomPDF\Facade\Pdf as PDF;
+use App\Services\PdfService;
 
 class DeliveryReceiptController extends Controller
 {
@@ -19,7 +19,6 @@ class DeliveryReceiptController extends Controller
 
     public function __construct()
     {
-        // optional: align with project's permission system used by Quotation
         if (method_exists($this, 'applyResourcePermissions')) {
             $this->applyResourcePermissions('delivery-receipts');
         }
@@ -48,24 +47,14 @@ class DeliveryReceiptController extends Controller
                     'received_date' => fn($row) => $this->fmtDate($row->received_date),
                     'receiver_name' => fn($row) => $row->receiver_name ?: '-',
                     'sender_name'   => fn($row) => $row->sender_name ?: '-',
-                    'status' => function ($row) {
-                        return match ($row->status) {
-                            1 => 'Open',
-                            2 => 'In Transit',
-                            3 => 'Completed',
-                            9 => 'Cancelled',
-                            default => '-',
-                        };
+                    'status'        => fn($row) => match($row->status) {
+                        1 => 'Open',
+                        2 => 'In Transit',
+                        3 => 'Completed',
+                        9 => 'Cancelled',
+                        default => $row->status
                     },
                     'uploaded_by' => fn($row) => $row->uploadedBy?->name ?? '-',
-                    'action' => function ($row) {
-                        $edit = '<a href="' . route('delivery-receipts.edit', $row->id) . '" class="btn btn-sm btn-warning">Edit</a>';
-                        $pdf  = '<a href="' . route('delivery-receipts.pdf', $row->id) . '" class="btn btn-sm btn-secondary">PDF</a>';
-                        $delete = '<form method="POST" action="' . route('delivery-receipts.destroy', $row->id) . '" style="display:inline-block;margin-left:6px" onsubmit="return confirm(\'Delete this receipt?\')">'
-                                . csrf_field() . method_field('DELETE')
-                                . '<button class="btn btn-sm btn-danger" type="submit">Delete</button></form>';
-                        return $edit . ' ' . $pdf . ' ' . $delete;
-                    },
                 ],
             ]);
         }
@@ -109,7 +98,7 @@ class DeliveryReceiptController extends Controller
     public function update(Request $request, $id)
     {
         $data = $request->validate($this->rules);
-        $data['uploaded_by'] = DeliveryReceipt::findOrFail($id)->uploaded_by; // keep original uploader
+        $data['uploaded_by'] = DeliveryReceipt::findOrFail($id)->uploaded_by;
 
         DeliveryReceipt::findOrFail($id)->update($data);
 
@@ -133,8 +122,23 @@ class DeliveryReceiptController extends Controller
         $receipt = DeliveryReceipt::with('uploadedBy')->findOrFail($id);
         $filename = "DeliveryReceipt-{$receipt->id}.pdf";
 
-        $pdf = PDF::loadView('pdf.delivery_receipt', compact('receipt'))->setPaper('A4', 'portrait');
+        return PdfService::download(
+            'pdf.delivery_receipt',
+            ['receipt' => $receipt],
+            $filename
+        );
+    }
 
-        return $pdf->download($filename);
+    /**
+     * Stream PDF for preview in browser.
+     */
+    public function previewPdf($id)
+    {
+        $receipt = DeliveryReceipt::with('uploadedBy')->findOrFail($id);
+
+        return PdfService::stream(
+            'pdf.delivery_receipt',
+            ['receipt' => $receipt]
+        );
     }
 }

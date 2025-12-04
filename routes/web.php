@@ -48,7 +48,7 @@ Route::middleware('auth')->group(function () {
     // PDF routes (existing)
     Route::get('quotations/{id}/pdf/download', [QuotationController::class, 'downloadPdf'])->name('quotations.pdf.download');
     Route::get('quotations/{id}/pdf/preview', [QuotationController::class, 'previewPdf'])->name('quotations.pdf.preview');
-    Route::get('delivery-receipts/{id}/pdf', [DeliveryReceiptController::class, 'downloadPdf'])->name('delivery-receipts.pdf');
+    Route::get('delivery-receipts/{id}/pdf/preview', [DeliveryReceiptController::class, 'previewPdf'])->name('delivery-receipts.pdf.preview');
     Route::get('delivery-receipts/{id}/pdf/download', [DeliveryReceiptController::class, 'downloadPdf'])->name('delivery-receipts.pdf.download');
        
 });
