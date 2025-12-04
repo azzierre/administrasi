@@ -6,9 +6,9 @@
                 'Tanda Terima' => route('delivery-receipts.index'),
                 'Daftar Tanda Terima' => '',
             ]">
-                <a href="{{ route('delivery-receipts.create') }}" class="btn btn-primary">
-                    <i class="fa fa-plus me-1"></i> Tambah Tanda Terima
-                </a>
+                <x-ui.button href="{{ route('delivery-receipts.create') }}" color="primary" icon="plus" permission="delivery-receipts.create">
+                    Tambah Tanda Terima
+                </x-ui.button>
             </x-page-header>
 
             <x-datatable-card :id="'delivery-receipts-table'" :ajax="route('delivery-receipts.index')" :columns="[
@@ -17,7 +17,7 @@
                 ['data' => 'sender_name', 'title' => 'Sender'],
                 ['data' => 'status', 'title' => 'Status'],
                 ['data' => 'action', 'title' => 'Actions', 'orderable' => false, 'searchable' => false],
-                
+
             ]" :options="null" />
         </div>
     @endsection
