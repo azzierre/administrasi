@@ -14,6 +14,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\JobOrderController;
+use App\Http\Controllers\DeliveryReceiptController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -42,10 +43,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('expenses', ExpenseController::class);
     Route::resource('quotations', QuotationController::class);
     Route::resource('job-orders', JobOrderController::class);
+     Route::resource('delivery-receipts', DeliveryReceiptController::class);
 
-    // PDF
+    // PDF routes (existing)
     Route::get('quotations/{id}/pdf/download', [QuotationController::class, 'downloadPdf'])->name('quotations.pdf.download');
     Route::get('quotations/{id}/pdf/preview', [QuotationController::class, 'previewPdf'])->name('quotations.pdf.preview');
+    Route::get('delivery-receipts/{id}/pdf', [DeliveryReceiptController::class, 'downloadPdf'])->name('delivery-receipts.pdf');
+    Route::get('delivery-receipts/{id}/pdf/download', [DeliveryReceiptController::class, 'downloadPdf'])->name('delivery-receipts.pdf.download');
+       
 });
 
 require __DIR__ . '/auth.php';
