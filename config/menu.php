@@ -27,6 +27,8 @@ return [
     ['type' => 'item', 'route' => 'employees.*', 'label' => 'Employee', 'icon' => 'mdi-account-tie'],
     ['type' => 'item', 'route' => 'items.*', 'label' => 'Item', 'icon' => 'mdi-invoice-list'],
     ['type' => 'item', 'route' => 'expenses.*', 'label' => 'Expense', 'icon' => 'mdi-account-cash'],
+
+    ['type' => 'header', 'title' => 'Documents & Letters'],
     ['type' => 'item', 'route' => 'quotations.*', 'label' => 'Quotation', 'icon' => 'mdi-file-document'],
     ['type' => 'item', 'route' => 'delivery-receipts.*', 'label' => 'Tanda Terima', 'icon' => 'mdi-truck-delivery'],
     ['type' => 'item', 'route' => 'job-orders.*', 'label' => 'Job Order', 'icon' => 'mdi-clipboard-list'],
