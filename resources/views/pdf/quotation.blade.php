@@ -77,7 +77,7 @@
         }
 
         .signature-block {
-            width: 40%;
+            width: 25%;
             text-align: left;
             float: right;
         }

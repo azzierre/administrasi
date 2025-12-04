@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DeliveryReceipt;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\PdfService;
@@ -12,8 +13,8 @@ class DeliveryReceiptController extends Controller
     protected array $rules = [
         'description'   => 'nullable|string',
         'received_date' => 'nullable|date',
-        'receiver_name' => 'nullable|string|max:255',
-        'sender_name'   => 'nullable|string|max:255',
+        'receiver_name' => 'required|string|max:255',
+        'sender_name'   => 'required|string|max:255',
         'status'        => 'required|in:1,2,3,9',
     ];
 
@@ -67,7 +68,8 @@ class DeliveryReceiptController extends Controller
      */
     public function create()
     {
-        return view('pages.deliveryReceipts.create');
+        $companies = Company::pluck('name', 'id')->toArray();
+        return view('pages.deliveryReceipts.create', compact('companies'));
     }
 
     /**
@@ -88,8 +90,9 @@ class DeliveryReceiptController extends Controller
      */
     public function edit($id)
     {
+        $companies = Company::pluck('name', 'id')->toArray();
         $receipt = DeliveryReceipt::findOrFail($id);
-        return view('pages.deliveryReceipts.edit', compact('receipt'));
+        return view('pages.deliveryReceipts.edit', compact('receipt', 'companies'));
     }
 
     /**
