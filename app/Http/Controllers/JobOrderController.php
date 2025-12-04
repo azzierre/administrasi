@@ -25,14 +25,14 @@ class JobOrderController extends Controller
             ]);
         }
 
-        return view('pages.job-orders.index');
+        return view('pages.jobOrders.index');
     }
 
     public function create()
     {
         $clients = Client::orderBy('name')->get();
         $quotations = Quotation::orderBy('created_at', 'desc')->get();
-        return view('pages.job-orders.create', compact('clients', 'quotations'));
+        return view('pages.jobOrders.create', compact('clients', 'quotations'));
     }
 
     public function store(Request $request)
@@ -62,7 +62,7 @@ class JobOrderController extends Controller
     public function show($id)
     {
         $jobOrder = JobOrder::findOrFail($id);
-        return view('pages.job-orders.show', compact('jobOrder'));
+        return view('pages.jobOrders.show', compact('jobOrder'));
     }
 
     public function edit($id)
@@ -70,7 +70,7 @@ class JobOrderController extends Controller
         $jobOrder = JobOrder::findOrFail($id);
         $clients = Client::orderBy('name')->get();
         $quotations = Quotation::orderBy('created_at', 'desc')->get();
-        return view('pages.job-orders.edit', compact('jobOrder', 'clients', 'quotations'));
+        return view('pages.jobOrders.edit', compact('jobOrder', 'clients', 'quotations'));
     }
 
     public function update(Request $request, $id)
