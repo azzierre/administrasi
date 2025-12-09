@@ -9,11 +9,11 @@ use App\Models\Expense;
 class ExpenseController extends Controller
 {
     protected array $rules = [
-        'number' => 'nullable|string|max:8',
-        'date' => 'nullable|date',
-        'category' => 'nullable|integer',
-        'description' => 'nullable|string|max:225',
-        'amount' => 'nullable|numeric',
+        'number' => 'required|string|max:8',
+        'date' => 'required|date',
+        'category' => 'required|integer',
+        'description' => 'required|string|max:225',
+        'amount' => 'required|numeric',
     ];
 
     public function __construct()

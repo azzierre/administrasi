@@ -10,16 +10,16 @@ return new class extends Migration
     {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->nullable();
+            $table->string('code');
             $table->string('name');
-            $table->string('address')->nullable();
-            $table->string('npwp')->nullable();
-            $table->string('pic_name')->nullable();
+            $table->string('address');
+            $table->string('npwp');
+            $table->string('pic_name');
             $table->string('pic_phone')->nullable();
             $table->string('pic_email')->nullable();
             $table->string('description')->nullable();
-            $table->foreignId('created_by')->nullable()->index();
-            $table->foreignId('updated_by')->nullable()->index();
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });

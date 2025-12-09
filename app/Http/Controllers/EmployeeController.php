@@ -30,14 +30,14 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'full_name' => 'nullable|string|max:50',
-            'birth_place' => 'nullable|string|max:30',
-            'birth_date' => 'nullable|date',
-            'gender' => 'nullable|in:male,female',
-            'address' => 'nullable|string',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:100',
-            'position' => 'nullable|string|max:50',
+            'full_name' => 'required|string|max:50',
+            'birth_place' => 'required|string|max:30',
+            'birth_date' => 'required|date',
+            'gender' => 'required|in:male,female',
+            'address' => 'required|string',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:100',
+            'position' => 'required|string|max:50',
             'file_path' => 'nullable|file|max:5120',
             'status' => 'required|boolean',
         ]);
@@ -61,14 +61,14 @@ class EmployeeController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'full_name' => 'nullable|string|max:50',
-            'birth_place' => 'nullable|string|max:30',
-            'birth_date' => 'nullable|date',
-            'gender' => 'nullable|in:male,female',
-            'address' => 'nullable|string',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:100',
-            'position' => 'nullable|string|max:50',
+            'full_name' => 'required|string|max:50',
+            'birth_place' => 'required|string|max:30',
+            'birth_date' => 'required|date',
+            'gender' => 'required|in:male,female',
+            'address' => 'required|string',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:100',
+            'position' => 'required|string|max:50',
             'file_path' => 'nullable|file|max:5120',
             'status' => 'required|boolean',
         ]);
