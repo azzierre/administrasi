@@ -31,11 +31,11 @@ class ClientController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'code' => 'nullable|string|max:50',
+            'code' => 'required|string|max:50',
             'name' => 'required|string|max:191',
-            'address' => 'nullable|string|max:191',
-            'npwp' => 'nullable|string|max:50',
-            'pic_name' => 'nullable|string|max:100',
+            'address' => 'required|string|max:191',
+            'npwp' => 'required|string|max:50',
+            'pic_name' => 'required|string|max:100',
             'pic_phone' => 'nullable|string|max:50',
             'pic_email' => 'nullable|email|max:100',
             'description' => 'nullable|string',
@@ -67,11 +67,11 @@ class ClientController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'code' => 'nullable|string|max:50',
+            'code' => 'required|string|max:50',
             'name' => 'required|string|max:191',
-            'address' => 'nullable|string|max:191',
-            'npwp' => 'nullable|string|max:50',
-            'pic_name' => 'nullable|string|max:100',
+            'address' => 'required|string|max:191',
+            'npwp' => 'required|string|max:50',
+            'pic_name' => 'required|string|max:100',
             'pic_phone' => 'nullable|string|max:50',
             'pic_email' => 'nullable|email|max:100',
             'description' => 'nullable|string',
